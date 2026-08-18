@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Coração Animado - Eu Te Amo</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: black;
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;    /* Centraliza horizontalmente */
+      justify-content: center; /* Centraliza verticalmente */
+      overflow: hidden;
+    }
+
+    button {
+      background-color: #ffb6c1;
+      color: black;
+      border: none;
+      padding: 12px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-bottom: 20px;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #ff94a6;
+      transform: scale(1.05);
+    }
+
+    canvas {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="btnStart">sabe o que eu mal posso esperar pra dizer todos os dias quando acordar do seu lado?</button>
+  <canvas id="canvas" width="800" height="800"></canvas>
+
+  <script>
+    const canvas = document.getElementById('canvas');
+    const ctx = canvas.getContext('2d');
+    const btnStart = document.getElementById('btnStart');
+
+    const cx = canvas.width / 2;
+    const cy = canvas.height / 2;
+
+    let scale = 11;
+    let i = 0;
+    let animationFrameId = null;
+
+    function resetCanvas() {
+      if (animationFrameId) {
+        cancelAnimationFrame(animationFrameId);
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      scale = 11;
+      i = 0;
+      
+      ctx.fillStyle = "#ffb6c1";
+      ctx.font = "bold 8px Arial";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+    }
+
+    function draw() {
+      if (scale >= 17) return;
+
+      const angle = (i * Math.PI * 2) / 120;
+
+      const x = 16 * Math.pow(Math.sin(angle), 3) * scale;
+      const y = -(13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle)) * scale;
+
+      ctx.fillText("Eu te amo", cx + x, cy + y);
+
+      i++;
+
+      if (i >= 120) {
+        i = 0;
+        scale++;
+      }
+
+      animationFrameId = requestAnimationFrame(draw);
+    }
+
+    btnStart.addEventListener('click', () => {
+      resetCanvas();
+      draw();
+    });
+  </script>
+</body>
+</html>
