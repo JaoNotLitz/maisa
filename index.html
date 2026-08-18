@@ -2,52 +2,59 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <title>Coração Animado - Eu Te Amo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coração Animado</title>
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
       background-color: black;
-      margin: 0;
-      padding: 0;
       width: 100vw;
       height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;    /* Centraliza horizontalmente */
-      justify-content: center; /* Centraliza verticalmente */
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
+      padding: 10px;
     }
 
     button {
       background-color: #ffb6c1;
       color: black;
       border: none;
-      padding: 12px 28px;
-      font-size: 16px;
+      padding: 12px 20px;
+      font-size: 15px;
       font-weight: bold;
       border-radius: 20px;
       cursor: pointer;
-      margin-bottom: 20px;
+      margin-bottom: 15px;
+      max-width: 90%;
+      text-align: center;
       transition: transform 0.2s, background-color 0.2s;
+      z-index: 10;
     }
 
     button:hover {
       background-color: #ff94a6;
-      transform: scale(1.05);
+      transform: scale(1.03);
     }
 
     canvas {
       display: block;
+      max-width: 100%;
+      max-height: 75vh;
     }
   </style>
 </head>
 <body>
 
   <button id="btnStart">sabe o que eu mal posso esperar pra dizer todos os dias quando acordar do seu lado?</button>
-  <canvas id="canvas" width="800" height="800"></canvas>
+  <canvas id="canvas" width="600" height="600"></canvas>
 
   <script>
     const canvas = document.getElementById('canvas');
@@ -57,7 +64,7 @@
     const cx = canvas.width / 2;
     const cy = canvas.height / 2;
 
-    let scale = 11;
+    let scale = 9;
     let i = 0;
     let animationFrameId = null;
 
@@ -67,17 +74,17 @@
       }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
-      scale = 11;
+      scale = 9;
       i = 0;
       
       ctx.fillStyle = "#ffb6c1";
-      ctx.font = "bold 8px Arial";
+      ctx.font = "bold 7px Arial";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
     }
 
     function draw() {
-      if (scale >= 17) return;
+      if (scale >= 14.5) return;
 
       const angle = (i * Math.PI * 2) / 120;
 
@@ -90,7 +97,7 @@
 
       if (i >= 120) {
         i = 0;
-        scale++;
+        scale += 0.9;
       }
 
       animationFrameId = requestAnimationFrame(draw);
